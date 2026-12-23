@@ -994,12 +994,7 @@ const toCSV=(head,rows)=>'\uFEFF'+[head,...rows].map(r=>r.map(csvCell).join(',')
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function printableHTML(title,bodyHtml,brandColor){
  brandColor=/^#[0-9a-fA-F]{6}$/.test(brandColor||'')?brandColor:'#DC2626';
- return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>@page{size:A4;margin:18mm}body{font-family:Inter,Arial,Helvetica,sans-serif;color:#111;font-size:12.5px;line-height:1.55;max-width:780px;margin:24px auto;padding:0 16px}h1{font-size:18px;margin:0}h2{font-size:15px;margin:18px 0 6px}.hd{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid '+brandColor+';padding-bottom:10px;margin-bottom:16px}.hd small{color:#555;display:block}table{width:100%;border-collapse:collapse;margin:8px 0}th,td{border:1px solid #ccc;padding:5px 7px;text-align:left;font-size:12px}td.r,th.r{text-align:right}pre{white-space:pre-wrap;font-family:inherit;margin:0}.sig{margin-top:44px;display:flex;gap:40px}.sig div{flex:1;border-top:1px solid #111;padding-top:4px;font-size:12px}.bar{background:#F3F4F6;border:1px solid #D1D5DB;color:#111827;padding:8px 12px;border-radius:8px;margin-bottom:12px;font-size:12px}@media print{.bar{display:none}}</style></head><body><div class="bar">Para guardar como PDF: se abrirá el diálogo de impresión y eliges «Guardar como PDF». Si no se abre, usa Ctrl/Cmd + P.</div>'+bodyHtml+'<script>window.addEventListener("load",function(){setTimeout(function(){try{window.print()}catch(e){}},400)})<\/script><script>
-if('serviceWorker' in navigator && location.protocol==='https:'){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});
-}
-</script>
-</body></html>';
+ return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>@page{size:A4;margin:18mm}body{font-family:Inter,Arial,Helvetica,sans-serif;color:#111;font-size:12.5px;line-height:1.55;max-width:780px;margin:24px auto;padding:0 16px}h1{font-size:18px;margin:0}h2{font-size:15px;margin:18px 0 6px}.hd{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid '+brandColor+';padding-bottom:10px;margin-bottom:16px}.hd small{color:#555;display:block}table{width:100%;border-collapse:collapse;margin:8px 0}th,td{border:1px solid #ccc;padding:5px 7px;text-align:left;font-size:12px}td.r,th.r{text-align:right}pre{white-space:pre-wrap;font-family:inherit;margin:0}.sig{margin-top:44px;display:flex;gap:40px}.sig div{flex:1;border-top:1px solid #111;padding-top:4px;font-size:12px}.bar{background:#F3F4F6;border:1px solid #D1D5DB;color:#111827;padding:8px 12px;border-radius:8px;margin-bottom:12px;font-size:12px}@media print{.bar{display:none}}</style></head><body><div class="bar">Para guardar como PDF: se abrirá el diálogo de impresión y eliges «Guardar como PDF». Si no se abre, usa Ctrl/Cmd + P.</div>'+bodyHtml+'<script>window.addEventListener("load",function(){setTimeout(function(){try{window.print()}catch(e){}},400)})<\/script></body></html>';
 }
 
 /* ---------- identidad visual ---------- */
@@ -3520,5 +3515,10 @@ function App(){
 ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 
 
+</script>
+<script>
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});
+}
 </script>
 </body></html>

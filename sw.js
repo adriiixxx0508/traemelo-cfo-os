@@ -1,4 +1,4 @@
-const CACHE = 'traemelo-cfo-v1';
+const CACHE = 'traemelo-cfo-v2';
 const ASSETS = [
   './',
   './index.html',
